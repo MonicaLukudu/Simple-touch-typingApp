@@ -8,9 +8,11 @@ export default function TouchTypingApp() {
   const [userInput, setUserInput] = useState<string>("");
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
 
-  const currGoal = sentence.substring(0, userInput.length)
-  const isCorrect: boolean = userInput.length > 0 && userInput === currGoal;
-  const isWrong: boolean = userInput.length > 0 && userInput !== currGoal;
+    // const currGoal = sentence.substring(0, userInput.length)
+    // const isCorrect: boolean = userInput.length > 0 && userInput === currGoal;
+    // const isWrong: boolean = userInput.length > 0 &&  userInput !== currGoal; 
+  const isCorrect: boolean = userInput.length > 0 && sentence.indexOf(userInput) === 0;
+  const isWrong: boolean = userInput.length > 0 &&  sentence.indexOf(userInput) !== 0;
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
